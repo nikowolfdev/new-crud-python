@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expediente Académico - Oficial</title>
+  <style>
+    @page { margin: 0; size: letter; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Times New Roman", Times, serif; /* Fuente más formal para documentos oficiales */
+      background: #fff;
+      color: #000;
+      line-height: 1.2;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .document {
+      width: 8.5in;
+      min-height: 11in;
+      padding: 0.7in;
+      margin: 0 auto;
+      position: relative;
+      background: white;
+      page-break-after: always;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #006747;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .logo {
+      width: 160px;
+      height: auto;
+      margin-bottom: 8px;
+    }
+    .university-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #006747;
+      text-transform: uppercase;
+    }
+    .doc-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 10px 0;
+      text-align: center;
+      text-decoration: underline;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 30px;
+      margin: 15px 0;
+      font-size: 13px;
+    }
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+    }
+    .info-label {
+      font-weight: bold;
+    }
+    .credential-card {
+      border: 1px solid #000;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 500px;
+      background: #fff;
+    }
+    .photo-area {
+      width: 115px;
+      height: 140px;
+      border: 1px solid #333;
+      margin: 0 auto 15px;
+      background: #f7f7f7;
+    }
+    .barcode {
+      height: 35px;
+      background: #000;
+      margin: 10px auto;
+      width: 200px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 11px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 6px;
+      text-align: center;
+    }
+    th {
+      background: #f2f2f2;
+      font-weight: bold;
+    }
+    .notes {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 15px 0;
+      font-size: 11px;
+      text-align: justify;
+    }
+    .financial-table td {
+      border: none;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+    .total-row {
+      font-weight: bold;
+      border-top: 2px solid #000;
+    }
+    .signature-section {
+      margin-top: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .sig-block {
+      width: 45%;
+      text-align: center;
+      font-size: 12px;
+    }
+    .sig-line {
+      border-top: 1px solid #000;
+      margin-bottom: 5px;
+    }
+    .seal-digital {
+      width: 90px;
+      height: 90px;
+      border: 1.5px solid #006747;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #006747;
+      font-weight: bold;
+      text-align: center;
+    }
+    .footer {
+      position: absolute;
+      bottom: 0.5in;
+      left: 0.7in;
+      right: 0.7in;
+      text-align: center;
+      font-size: 10px;
+      border-top: 1px solid #ccc;
+      padding-top: 5px;
+    }
+    @media print {
+      .document { border: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="document">
+    <div class="header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Logo_of_Western_Oregon_University.svg" alt="University Logo" class="logo">
+      <div class="university-name">Western Oregon University</div>
+    </div>
+
+    <div class="doc-title">IDENTIFICACIÓN ESTUDIANTIL</div>
+
+    <div class="credential-card">
+      <div class="photo-area"></div>
+      <div style="text-align:center; margin-bottom: 20px;">
+        <span style="font-size: 18px; font-weight: bold;">Niko Wolf</span>
+      </div>
+
+      <div class="info-grid" style="grid-template-columns: 1fr;">
+        <div class="info-item"><span class="info-label">ID Estudiantil:</span><span>987654321</span></div>
+        <div class="info-item"><span class="info-label">Programa Académico:</span><span>Marketing</span></div>
+        <div class="info-item"><span class="info-label">Nivel:</span><span>Pregrado – Junior</span></div>
+        <div class="info-item"><span class="info-label">Campus:</span><span>Monmouth, OR</span></div>
+        <div class="info-item"><span class="info-label">Fecha de Emisión:</span><span>09/09/2023</span></div>
+        <div class="info-item"><span class="info-label">Vencimiento:</span><span>09/30/2025</span></div>
+      </div>
+
+      <div style="text-align:center; margin-top:30px;">
+        <div class="barcode"></div>
+        <span style="font-size: 10px;">REF: WOU-987654321-MKT</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      345 Monmouth Ave N, Monmouth, OR 97361 • (503) 838-8000
+    </div>
+  </div>
+
+  <div class="document">
+    <div class="header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Logo_of_Western_Oregon_University.svg" alt="Logo" class="logo">
+      <div class="university-name">Western Oregon University</div>
+    </div>
+
+    <div class="doc-title">CRONOGRAMA DE ACTIVIDADES ACADÉMICAS – PRIMAVERA 2025</div>
+
+    <div class="info-grid">
+      <div class="info-item"><span class="info-label">Estudiante:</span><span>Niko Wolf</span></div>
+      <div class="info-item"><span class="info-label">ID:</span><span>987654321</span></div>
+      <div class="info-item"><span class="info-label">Carrera:</span><span>Marketing</span></div>
+      <div class="info-item"><span class="info-label">Periodo:</span><span>Primavera 2025</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>08:00 - 09:50</td>
+          <td>BI 301<br>RM 204</td>
+          <td>CH 222 Lab<br>RM 105</td>
+          <td>BI 301<br>RM 204</td>
+          <td>CH 222 Lab<br>RM 105</td>
+          <td>MA 211<br>RM 301</td>
+        </tr>
+        <tr>
+          <td>10:00 - 11:50</td>
+          <td>EN 305<br>RM 112</td>
+          <td>MA 211<br>RM 301</td>
+          <td>EN 305<br>RM 112</td>
+          <td>MA 211<br>RM 301</td>
+          <td>BI 301<br>RM 204</td>
+        </tr>
+        <tr>
+          <td>13:00 - 14:50</td>
+          <td>CH 222<br>RM 207</td>
+          <td>EN 305<br>RM 112</td>
+          <td>CH 222<br>RM 207</td>
+          <td>-</td>
+          <td>CH 222<br>RM 207</td>
+        </tr>
+        <tr>
+          <td>15:00 - 16:50</td>
+          <td>-</td>
+          <td>BI 301 Lab<br>RM B12</td>
+          <td>-</td>
+          <td>BI 301 Lab<br>RM B12</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="notes">
+      <strong>Observaciones Administrativas:</strong><br>
+      El presente horario está sujeto a cambios según disponibilidad de laboratorios. La asistencia mínima requerida para los cursos de laboratorio es del 90%. Periodo lectivo: 6 de enero al 16 de mayo de 2025.
+    </div>
+
+    <div class="footer">
+      Oficina del Registrador • Registro Académico Oficial
+    </div>
+  </div>
+
+  <div class="document">
+    <div class="header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Logo_of_Western_Oregon_University.svg" alt="Logo" class="logo">
+      <div class="university-name">Western Oregon University</div>
+    </div>
+
+    <div class="doc-title">RECIBO OFICIAL DE MATRÍCULA Y ARANCELES</div>
+
+    <div class="info-grid">
+      <div class="info-item"><span class="info-label">Beneficiario:</span><span>Niko Wolf</span></div>
+      <div class="info-item"><span class="info-label">ID:</span><span>987654321</span></div>
+      <div class="info-item"><span class="info-label">Fecha de Pago:</span><span>15 de agosto de 2025</span></div>
+      <div class="info-item"><span class="info-label">Referencia:</span><span>TRX-992011</span></div>
+    </div>
+
+    <table class="financial-table" style="width:100%; border:none;">
+      <tr><th colspan="2" style="text-align:left; background:#eee;">DESCRIPCIÓN DE CARGOS</th></tr>
+      <tr><td>Matrícula Pregrado (15 créditos)</td><td style="text-align:right;">$7,200.00</td></tr>
+      <tr><td>Tasas de Laboratorio Especializado</td><td style="text-align:right;">$300.00</td></tr>
+      <tr><td>Servicios Tecnológicos Estudiantiles</td><td style="text-align:right;">$150.00</td></tr>
+      <tr class="total-row"><td>Total Cargos del Periodo</td><td style="text-align:right;">$7,650.00</td></tr>
+      <tr><th colspan="2" style="text-align:left; background:#eee; padding-top:20px;">ABONOS Y BECAS</th></tr>
+      <tr><td>Beca de Excelencia Académica</td><td style="text-align:right;">-$3,000.00</td></tr>
+      <tr><td>Abono Directo - Transferencia</td><td style="text-align:right;">-$4,650.00</td></tr>
+      <tr class="total-row" style="background:#f9f9f9;"><td>SALDO TOTAL A LA FECHA</td><td style="text-align:right;">$0.00</td></tr>
+    </table>
+
+    <div class="signature-section">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <strong>Dr. Allison Reed</strong><br>
+        Registrador Universitario
+      </div>
+      <div class="seal-digital">
+        OFFICIAL SEAL<br>WESTERN OREGON<br>UNIVERSITY
+      </div>
+    </div>
+
+    <div class="footer">
+      Este es un documento generado por el Sistema de Información Estudiantil de WOU.
+    </div>
+  </div>
+
+</body>
+</html>
